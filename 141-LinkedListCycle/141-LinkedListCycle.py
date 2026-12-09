@@ -1,4 +1,4 @@
-# Last updated: 12/9/2026, 12:20:42 PM
+# Last updated: 12/9/2026, 12:21:39 PM
 1# Definition for singly-linked list.
 2# class ListNode:
 3#     def __init__(self, x):
@@ -10,7 +10,7 @@
 9        if head is None or head.next is None:
 10            return False
 11        
-12        fast_node = head.next
+12        fast_node = head
 13        slow_node = head
 14
 15        while slow_node:
