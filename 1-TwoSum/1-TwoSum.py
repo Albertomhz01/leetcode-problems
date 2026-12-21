@@ -1,4 +1,4 @@
-# Last updated: 12/21/2026, 1:08:36 PM
+# Last updated: 12/21/2026, 1:37:49 PM
 1class Solution:
 2    def intToRoman(self, num: int) -> str:
 3        symList = [["I", 1], ["IV", 4], ["V", 5], ["IX", 9],
@@ -17,5 +17,7 @@
 16            if div != 0:
 17                res += val[0] * div
 18            num = num % val[1]
-19        return res
-20                
+19            if num == 0:
+20                return res
+21        return res
+22                
