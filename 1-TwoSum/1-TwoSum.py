@@ -1,12 +1,21 @@
-# Last updated: 9/5/2026, 1:19:57 PM
+# Last updated: 12/21/2026, 1:08:36 PM
 1class Solution:
-2    def twoSum(self, numbers: List[int], target: int) -> List[int]:
-3        map = {}
-4
-5        for ii, n in enumerate(numbers):
-6            diff = target - n
-7            if diff in map:
-8                return [map[diff]+1, ii+1]
-9            map[n] = ii
-10        return
-11        
+2    def intToRoman(self, num: int) -> str:
+3        symList = [["I", 1], ["IV", 4], ["V", 5], ["IX", 9],
+4                    ["X", 10], ["XL", 40], ["L", 50], ["XC", 90],
+5                    ["C", 100], ["CD", 400], ["D", 500], ["CM", 900],
+6                    ["M", 1000]]
+7
+8        # symList = {"I": 1, "IV": 4, "V": 5, "IX": 9, "X": 10, "XL": 40,
+9        #             "XC": 90, "C": 100, "CD": 400, "D": 500, "CM": 900,
+10        #             "M": 1000}
+11
+12        res = ""
+13
+14        for val in symList[::-1]:
+15            div = num // val[1]
+16            if div != 0:
+17                res += val[0] * div
+18            num = num % val[1]
+19        return res
+20                
